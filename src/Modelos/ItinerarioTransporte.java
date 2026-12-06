@@ -71,6 +71,21 @@ public class ItinerarioTransporte implements Serializable {
         this.misReservaHabitacion = misReservaHabitacion;
     }
 
+    // Agrega una reserva de habitación si no es nula ni está repetida.
+    public boolean agregarReservaHabitacion(ReservaHabitacion reservaHabitacion) {
+        if (reservaHabitacion == null || misReservaHabitacion == null
+                || misReservaHabitacion.contains(reservaHabitacion)) {
+            return false;
+        }
+        return misReservaHabitacion.add(reservaHabitacion);
+    }
+
+    // Elimina una reserva de habitación de esta lista.
+    public boolean eliminarReservaHabitacion(ReservaHabitacion reservaHabitacion) {
+        return reservaHabitacion != null && misReservaHabitacion != null
+                && misReservaHabitacion.remove(reservaHabitacion);
+    }
+
     public boolean esTerrestre (){
         if ((miServicioTransporte != null) && (miServicioTransporte.getMiVehiculo() instanceof Carro)) {
             return true;

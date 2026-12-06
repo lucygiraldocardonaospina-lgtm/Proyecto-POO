@@ -72,9 +72,24 @@ public abstract class Vehiculo implements Serializable {
         this.serviciosTransporte = serviciosTransporte;
     }
 
+    // Agrega un servicio de transporte si no es nulo ni está repetido.
+    public boolean agregarServicioTransporte(ServicioTransporte servicioTransporte) {
+        if (servicioTransporte == null || serviciosTransporte == null
+                || serviciosTransporte.contains(servicioTransporte)) {
+            return false;
+        }
+        return serviciosTransporte.add(servicioTransporte);
+    }
+
+    // Elimina un servicio de transporte de esta lista.
+    public boolean eliminarServicioTransporte(ServicioTransporte servicioTransporte) {
+        return servicioTransporte != null && serviciosTransporte != null
+                && serviciosTransporte.remove(servicioTransporte);
+    }
+
     public abstract ProveedorTransporte getProveedor();
 
     public abstract String getTipoTransporte();
 
-    public double minimoCostoTransporte
+
 }

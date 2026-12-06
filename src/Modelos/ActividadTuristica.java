@@ -90,4 +90,30 @@ public class ActividadTuristica implements Serializable {
     public void setMisActividadesPlan(LinkedList<ActividadPlan> misActividadesPlan) {
         this.misActividadesPlan = misActividadesPlan;
     }
+
+    // Agrega una actividad de guía si no es nula ni está repetida.
+    public boolean agregarActividadGuia(ActividadGuia actividadGuia) {
+        if (actividadGuia == null || misActividadesGuia == null || misActividadesGuia.contains(actividadGuia)) {
+            return false;
+        }
+        return misActividadesGuia.add(actividadGuia);
+    }
+
+    // Elimina una actividad de guía de esta lista.
+    public boolean eliminarActividadGuia(ActividadGuia actividadGuia) {
+        return actividadGuia != null && misActividadesGuia != null && misActividadesGuia.remove(actividadGuia);
+    }
+
+    // Agrega una actividad de plan si no es nula ni está repetida.
+    public boolean agregarActividadPlan(ActividadPlan actividadPlan) {
+        if (actividadPlan == null || misActividadesPlan == null || misActividadesPlan.contains(actividadPlan)) {
+            return false;
+        }
+        return misActividadesPlan.add(actividadPlan);
+    }
+
+    // Elimina una actividad de plan de esta lista.
+    public boolean eliminarActividadPlan(ActividadPlan actividadPlan) {
+        return actividadPlan != null && misActividadesPlan != null && misActividadesPlan.remove(actividadPlan);
+    }
 }

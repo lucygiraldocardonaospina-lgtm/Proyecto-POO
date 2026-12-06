@@ -37,7 +37,26 @@ public class Guia extends Usuario {
         return misActividades;
     }
 
-    public void setActividades(LinkedList<ActividadTuristica> actividades) {this.misActividades = misActividades;}
+    public LinkedList<ActividadGuia> getMisActividades() {
+        return misActividades;
+    }
+
+    public void setMisActividades(LinkedList<ActividadGuia> misActividades) {
+        this.misActividades = misActividades;
+    }
+
+    // Agrega una actividad de guía si no es nula ni está repetida.
+    public boolean agregarActividadGuia(ActividadGuia actividadGuia) {
+        if (actividadGuia == null || misActividades == null || misActividades.contains(actividadGuia)) {
+            return false;
+        }
+        return misActividades.add(actividadGuia);
+    }
+
+    // Elimina una actividad de guía de esta lista.
+    public boolean eliminarActividadGuia(ActividadGuia actividadGuia) {
+        return actividadGuia != null && misActividades != null && misActividades.remove(actividadGuia);
+    }
 
     @Override
     public String getRol() {

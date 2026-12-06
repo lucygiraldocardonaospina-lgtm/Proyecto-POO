@@ -82,6 +82,21 @@ public class ServicioTransporte implements Serializable {
         this.misItinerariosTransporte = misItinerariosTransporte;
     }
 
+    // Agrega un itinerario de transporte si no es nulo ni está repetido.
+    public boolean agregarItinerarioTransporte(ItinerarioTransporte itinerarioTransporte) {
+        if (itinerarioTransporte == null || misItinerariosTransporte == null
+                || misItinerariosTransporte.contains(itinerarioTransporte)) {
+            return false;
+        }
+        return misItinerariosTransporte.add(itinerarioTransporte);
+    }
+
+    // Elimina un itinerario de transporte de esta lista.
+    public boolean eliminarItinerarioTransporte(ItinerarioTransporte itinerarioTransporte) {
+        return itinerarioTransporte != null && misItinerariosTransporte != null
+                && misItinerariosTransporte.remove(itinerarioTransporte);
+    }
+
     public boolean esAereo() {
         if (miVehiculo instanceof Aeronave){
             return true;

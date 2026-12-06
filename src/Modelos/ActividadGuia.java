@@ -1,17 +1,19 @@
 package Modelos;
 
-import java.time.LocalDate;
+import java.io.Serializable;
+import java.time.LocalDateTime;
 
-public class ActividadGuia {
+public class ActividadGuia implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private Guia miGuia;
     private ActividadTuristica miActividad;
     private int id;
-    private LocalDate fechaHora;
+    private LocalDateTime fechaHora;
     private String rol;
 
 
-    public ActividadGuia(int id, LocalDate fechaHora, String rol) {
+    public ActividadGuia(int id, LocalDateTime fechaHora, String rol) {
         this.id = id;
         this.fechaHora = fechaHora;
         this.rol = rol;
@@ -41,11 +43,11 @@ public class ActividadGuia {
         this.id = id;
     }
 
-    public LocalDate getFechaHora() {
+    public LocalDateTime getFechaHora() {
         return fechaHora;
     }
 
-    public void setFechaHora(LocalDate fechaHora) {
+    public void setFechaHora(LocalDateTime fechaHora) {
         this.fechaHora = fechaHora;
     }
 

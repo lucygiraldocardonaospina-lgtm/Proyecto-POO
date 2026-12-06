@@ -80,6 +80,56 @@ public class Municipio implements Serializable {
         this.misTrayectosLlegada = misTrayectosLlegada;
     }
 
-    // Requerimento 3
-    public int cantidadViajes
+    // Agrega un hotel si no es nulo ni está repetido.
+    public boolean agregarHotel(Hotel hotel) {
+        if (hotel == null || misHoteles == null || misHoteles.contains(hotel)) {
+            return false;
+        }
+        return misHoteles.add(hotel);
+    }
+
+    // Elimina un hotel de esta lista.
+    public boolean eliminarHotel(Hotel hotel) {
+        return hotel != null && misHoteles != null && misHoteles.remove(hotel);
+    }
+
+    // Agrega una actividad turística si no es nula ni está repetida.
+    public boolean agregarActividad(ActividadTuristica actividad) {
+        if (actividad == null || misActividades == null || misActividades.contains(actividad)) {
+            return false;
+        }
+        return misActividades.add(actividad);
+    }
+
+    // Elimina una actividad turística de esta lista.
+    public boolean eliminarActividad(ActividadTuristica actividad) {
+        return actividad != null && misActividades != null && misActividades.remove(actividad);
+    }
+
+    // Agrega un trayecto de salida si no es nulo ni está repetido.
+    public boolean agregarTrayectoSalida(Trayecto trayecto) {
+        if (trayecto == null || misTrayectosSalida == null || misTrayectosSalida.contains(trayecto)) {
+            return false;
+        }
+        return misTrayectosSalida.add(trayecto);
+    }
+
+    // Elimina un trayecto de salida de esta lista.
+    public boolean eliminarTrayectoSalida(Trayecto trayecto) {
+        return trayecto != null && misTrayectosSalida != null && misTrayectosSalida.remove(trayecto);
+    }
+
+    // Agrega un trayecto de llegada si no es nulo ni está repetido.
+    public boolean agregarTrayectoLlegada(Trayecto trayecto) {
+        if (trayecto == null || misTrayectosLlegada == null || misTrayectosLlegada.contains(trayecto)) {
+            return false;
+        }
+        return misTrayectosLlegada.add(trayecto);
+    }
+
+    // Elimina un trayecto de llegada de esta lista.
+    public boolean eliminarTrayectoLlegada(Trayecto trayecto) {
+        return trayecto != null && misTrayectosLlegada != null && misTrayectosLlegada.remove(trayecto);
+    }
+
 }

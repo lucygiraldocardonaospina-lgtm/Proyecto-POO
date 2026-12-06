@@ -1,22 +1,24 @@
 package Modelos;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class ReservaHabitacion {
+public class ReservaHabitacion implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private Habitacion miHabitacion;
     private ItinerarioTransporte miItinerarioTransporte;
     private int id;
     private LocalDate fechaEntrada;
-    private LocalDate fechanSalida;
-    private int numeroDeHuespedes;
+    private LocalDate fechaSalida;
+    private int numeroHuespedes;
     private double costoTotal;
 
-    public ReservaHabitacion(int id, LocalDate fechaEntrada, LocalDate fechanSalida, int numeroDeHuespedes, double costoTotal) {
+    public ReservaHabitacion(int id, LocalDate fechaEntrada, LocalDate fechaSalida, int numeroHuespedes, double costoTotal) {
         this.id = id;
         this.fechaEntrada = fechaEntrada;
-        this.fechanSalida = fechanSalida;
-        this.numeroDeHuespedes = numeroDeHuespedes;
+        this.fechaSalida = fechaSalida;
+        this.numeroHuespedes = numeroHuespedes;
         this.costoTotal = costoTotal;
     }
 
@@ -52,20 +54,20 @@ public class ReservaHabitacion {
         this.fechaEntrada = fechaEntrada;
     }
 
-    public LocalDate getFechanSalida() {
-        return fechanSalida;
+    public LocalDate getFechaSalida() {
+        return fechaSalida;
     }
 
-    public void setFechanSalida(LocalDate fechanSalida) {
-        this.fechanSalida = fechanSalida;
+    public void setFechaSalida(LocalDate fechaSalida) {
+        this.fechaSalida = fechaSalida;
     }
 
-    public int getNumeroDeHuespedes() {
-        return numeroDeHuespedes;
+    public int getNumeroHuespedes() {
+        return numeroHuespedes;
     }
 
-    public void setNumeroDeHuespedes(int numeroDeHuespedes) {
-        this.numeroDeHuespedes = numeroDeHuespedes;
+    public void setNumeroHuespedes(int numeroHuespedes) {
+        this.numeroHuespedes = numeroHuespedes;
     }
 
     public double getCostoTotal() {

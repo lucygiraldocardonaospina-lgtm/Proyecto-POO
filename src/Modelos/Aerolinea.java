@@ -53,24 +53,45 @@ public class Aerolinea implements ProveedorTransporte, Serializable {
         this.misAeronaves = misAeronaves;
     }
 
+    // Agrega una aeronave si no es nula ni está repetida.
+    public boolean agregarAeronave(Aeronave aeronave) {
+        if (aeronave == null || misAeronaves == null || misAeronaves.contains(aeronave)) {
+            return false;
+        }
+        return misAeronaves.add(aeronave);
+    }
+
+    // Elimina una aeronave de esta lista.
+    public boolean eliminarAeronave(Aeronave aeronave) {
+        return aeronave != null && misAeronaves != null && misAeronaves.remove(aeronave);
+    }
+
     @Override
     public String getTipoProveedor() {
         return "Aerolinea";
     }
 
     public double minimoCostoXTrayecto () {
-        double respuesta = 0;
         double minimo = Double.MAX_VALUE;
-        for (Aeronave A : misAeronaves){
-            Vehiculo avion = (Vehiculo) A;
-            for (ServicioTransporte S : avion.getServiciosTransporte()){
-                if (S.getCosto() < minimo){
-                    respuesta = S.getCosto();
-                    minimo = S.getCosto();
+        boolean encontroServicio = false;
+        if (misAeronaves != null) {
+            for (Aeronave aeronave : misAeronaves) {
+                if (aeronave == null || aeronave.getServiciosTransporte() == null) {
+                    continue;
+                }
+                for (ServicioTransporte servicioTransporte : aeronave.getServiciosTransporte()) {
+                    if (servicioTransporte != null) {
+                        encontroServicio = true;
+                        if (servicioTransporte.getCosto() < minimo) {
+                            minimo = servicioTransporte.getCosto();
+                        }
+                    }
                 }
             }
         }
-
-        return respuesta;
+        if (!encontroServicio) {
+            throw new IllegalArgumentException("La aerolínea no tiene servicios de transporte registrados.");
+        }
+        return minimo;
     }
 }

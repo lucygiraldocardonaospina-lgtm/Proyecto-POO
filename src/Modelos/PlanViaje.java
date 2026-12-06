@@ -1,8 +1,10 @@
 package Modelos;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class PlanViaje {
+public class PlanViaje implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private Viaje miViaje;
     private Plan miPlan;

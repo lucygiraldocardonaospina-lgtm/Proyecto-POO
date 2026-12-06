@@ -70,5 +70,45 @@ public class Plan implements Serializable {
         this.misPlanesViaje = misPlanesViaje;
     }
 
+    // Agrega una actividad de plan si no es nula ni está repetida.
+    public boolean agregarActividadPlan(ActividadPlan actividadPlan) {
+        if (actividadPlan == null || misActividadesPlan == null || misActividadesPlan.contains(actividadPlan)) {
+            return false;
+        }
+        return misActividadesPlan.add(actividadPlan);
+    }
+
+    // Elimina una actividad de plan de esta lista.
+    public boolean eliminarActividadPlan(ActividadPlan actividadPlan) {
+        return actividadPlan != null && misActividadesPlan != null && misActividadesPlan.remove(actividadPlan);
+    }
+
+    // Agrega un plan de viaje si no es nulo ni está repetido.
+    public boolean agregarPlanViaje(PlanViaje planViaje) {
+        if (planViaje == null || misPlanesViaje == null || misPlanesViaje.contains(planViaje)) {
+            return false;
+        }
+        return misPlanesViaje.add(planViaje);
+    }
+
+    // Elimina un plan de viaje de esta lista.
+    public boolean eliminarPlanViaje(PlanViaje planViaje) {
+        return planViaje != null && misPlanesViaje != null && misPlanesViaje.remove(planViaje);
+    }
+
+    // cantidad actividades por plan para viajes viajes que tienen almenos un trayecto terrestre
+    public int cantidadActividadesPlanConViajeTrayectoTerrestre () {
+        int respuesta = 0;
+        int cantidad = 0;
+        for (PlanViaje PV : misPlanesViaje){
+            if (PV.getMiViaje() != null && PV.getMiViaje().tieneTrayectoTerrestre()){
+                for (ActividadPlan AP : misActividadesPlan){
+                    cantidad++;
+                }
+            }
+        }
+        respuesta = cantidad;
+        return respuesta;
+    }
 
 }

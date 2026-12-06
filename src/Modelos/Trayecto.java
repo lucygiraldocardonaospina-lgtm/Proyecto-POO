@@ -70,27 +70,46 @@ public class Trayecto implements Serializable {
         this.misItinerariosTransporte = misItinerariosTransporte;
     }
 
+    // Agrega un servicio de transporte si no es nulo ni está repetido.
+    public boolean agregarServicioTransporte(ServicioTransporte servicioTransporte) {
+        if (servicioTransporte == null || serviciosTransporte == null
+                || serviciosTransporte.contains(servicioTransporte)) {
+            return false;
+        }
+        return serviciosTransporte.add(servicioTransporte);
+    }
 
-    // Requerimento 2
-    public double minimoCostoParaAerolinea (String nombreAerolinea) {
+    // Elimina un servicio de transporte de esta lista.
+    public boolean eliminarServicioTransporte(ServicioTransporte servicioTransporte) {
+        return servicioTransporte != null && serviciosTransporte != null
+                && serviciosTransporte.remove(servicioTransporte);
+    }
+
+    // Agrega un itinerario de transporte si no es nulo ni está repetido.
+    public boolean agregarItinerarioTransporte(ItinerarioTransporte itinerarioTransporte) {
+        if (itinerarioTransporte == null || misItinerariosTransporte == null
+                || misItinerariosTransporte.contains(itinerarioTransporte)) {
+            return false;
+        }
+        return misItinerariosTransporte.add(itinerarioTransporte);
+    }
+
+    // Elimina un itinerario de transporte de esta lista.
+    public boolean eliminarItinerarioTransporte(ItinerarioTransporte itinerarioTransporte) {
+        return itinerarioTransporte != null && misItinerariosTransporte != null
+                && misItinerariosTransporte.remove(itinerarioTransporte);
+    }
+
+    public double CostoTotalTrayectoXTrayectoAereo () {
         double respuesta = 0;
-        for (ServicioTransporte S : serviciosTransporte){
-            if (S.getMiVehiculo() != null){
-                Aeronave avion = (Aeronave) S.getMiVehiculo();
-                try{
-                    if (avion.getMiAerolinea().getNombre().equals(nombreAerolinea)){
-                        respuesta = avion.getMiAerolinea().minimoCostoXTrayecto();
-                    }
-                } catch (Exception e){
-                    System.out.println("Ocurrió un problema, probablemente digitaste mal el nombre o no existe");
-                }
+        for (ItinerarioTransporte I : misItinerariosTransporte){
+            if (I != null && I.esAereo()){
+                respuesta += I.getMiServicioTransporte().getCosto();
             }
         }
-
         return respuesta;
     }
 
 
 
 }
-
