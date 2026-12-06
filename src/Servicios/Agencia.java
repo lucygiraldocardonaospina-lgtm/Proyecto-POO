@@ -337,9 +337,50 @@ public class Agencia {
         return respuesta;
     }
 
+    // Requerimiento 10: planes con una actividad específica contratados por clientes con más de un viaje.
 
+    public LinkedList<Plan> planesConActividadYClienteConMasDeUnViaje (String nombreActividad){
+        LinkedList<Plan> misPlanes = new LinkedList<>();
+        for (Plan P : planes){
+            if (P != null && P.tieneActividad(nombreActividad) && P.fueContratadoPorClienteConMasDeUnViaje()){
+                misPlanes.add(P);
+            }
+        }
+        return misPlanes;
+    }
 
+    // Requerimiento 11: promedio de habitaciones reservadas por hotel en viajes con trayecto aéreo y terrestre.
 
+    public double promedioHabitacionesReservadasXHotel (){
+        int suma = 0;
+        int cantidadHoteles = 0;
+        for (Hotel H : hoteles){
+            if (H != null){
+                int reservadas = H.habitacionesReservadasEnViajesAereosYTerrestres();
+                if (reservadas > 0){
+                    suma += reservadas;
+                    cantidadHoteles++;
+                }
+            }
+        }
+        if (cantidadHoteles == 0){
+            return 0;
+        }
+        return (double) suma / cantidadHoteles;
+    }
 
+    // Requerimiento 12: cantidad de carros diferentes que usó el cliente con más viajes.
 
+    public int carrosDiferentesClienteConMasViajes (){
+        Cliente clienteMasViajes = null;
+        for (Cliente C : clientes){
+            if (C != null && (clienteMasViajes == null || C.cantidadViajes() > clienteMasViajes.cantidadViajes())){
+                clienteMasViajes = C;
+            }
+        }
+        if (clienteMasViajes == null){
+            return 0;
+        }
+        return clienteMasViajes.cantidadCarrosDiferentes();
+    }
 }
