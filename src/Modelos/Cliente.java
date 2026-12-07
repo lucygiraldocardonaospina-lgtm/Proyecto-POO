@@ -132,4 +132,29 @@ public class Cliente extends Usuario {
 
         return false;
     }
+
+    public int cantidadViajes () {
+        int cantidad = 0;
+        for (RegistroViaje RV : misViajes){
+            cantidad++;
+        }
+        return cantidad;
+    }
+
+    public int cantidadCarrosDiferentes () {
+        LinkedList<Carro> carrosUsados = new LinkedList<>();
+        for (RegistroViaje RV : misViajes){
+            if (RV.getMiViaje() != null){
+                for (ItinerarioTransporte I : RV.getMiViaje().getMisItinerariosTransporte()){
+                    if (I.esTerrestre()){
+                        Carro carro = (Carro) I.getMiServicioTransporte().getMiVehiculo();
+                        if (!carrosUsados.contains(carro)){
+                            carrosUsados.add(carro);
+                        }
+                    }
+                }
+            }
+        }
+        return carrosUsados.size();
+    }
 }

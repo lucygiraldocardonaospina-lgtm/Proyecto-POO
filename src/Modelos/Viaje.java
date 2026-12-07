@@ -259,14 +259,11 @@ public class Viaje implements Serializable {
         return false;
     }
 
-    // suma total de todos los servicios de transporte trayectos por viaje
     public double sumaCostosTrayectos () {
         double respuesta = 0;
         for (ItinerarioTransporte I : misItinerariosTransporte){
-            if (I.getMiTrayecto() != null){
-                for (ServicioTransporte ST : I.getMiTrayecto().getServiciosTransporte()){
-                    respuesta += ST.getCosto();
-                }
+            if (I.getMiServicioTransporte() != null){
+                respuesta += I.getMiServicioTransporte().getCosto();
             }
         }
         return respuesta;

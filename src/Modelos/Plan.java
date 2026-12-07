@@ -122,4 +122,26 @@ public class Plan implements Serializable {
         return cantidad;
     }
 
+    public boolean tieneActividad (String nombreActividad) {
+        for (ActividadPlan AP : misActividadesPlan){
+            if (AP.getMiActividad() != null && AP.getMiActividad().getNombre().equalsIgnoreCase(nombreActividad)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean fueContratadoPorClienteConMasDeUnViaje () {
+        for (PlanViaje PV : misPlanesViaje){
+            if (PV.getMiViaje() != null){
+                for (RegistroViaje RV : PV.getMiViaje().getMisRegistroViajes()){
+                    if (RV.getMiCliente() != null && RV.getMiCliente().clienteTieneMasDeUnViaje()){
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
 }
