@@ -163,13 +163,22 @@ public class Hotel implements ProveedorTransporte, Serializable {
 
     public int habitacionesReservadasEnViajesAereosYTerrestres () {
         int cantidad = 0;
-        for (Habitacion H : misHabitaciones){
-            for (ReservaHabitacion RH : H.getMisReservasHabitacion()){
-                ItinerarioTransporte I = RH.getMiItinerarioTransporte();
-                if (I != null && I.getMiViaje() != null && I.getMiViaje().esTerrestreYAereo()){
-                    cantidad++;
-                    break;
+        if (misHabitaciones == null) {
+            return cantidad;
+        }
+        for (Habitacion habitacion : misHabitaciones) {
+            boolean reservadaEnViajeAereoYTerrestre = false;
+            if (habitacion != null && habitacion.getMisReservasHabitacion() != null) {
+                for (ReservaHabitacion reserva : habitacion.getMisReservasHabitacion()) {
+                    if (reserva != null && reserva.getMiItinerarioTransporte() != null
+                            && reserva.getMiItinerarioTransporte().getMiViaje() != null
+                            && reserva.getMiItinerarioTransporte().getMiViaje().esTerrestreYAereo()) {
+                        reservadaEnViajeAereoYTerrestre = true;
+                    }
                 }
+            }
+            if (reservadaEnViajeAereoYTerrestre) {
+                cantidad++;
             }
         }
         return cantidad;

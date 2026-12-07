@@ -26,10 +26,12 @@ public class MenuPrincipal {
                 new VistaUsuarios(agencia).iniciar();
             } else if (opcion == 2) {
                 new VistaAlojamiento(agencia).iniciar();
-            } else if (opcion == 3 || opcion == 4) {
-                System.out.println("Módulo pendiente (Fase 2)");
+            } else if (opcion == 3) {
+                new VistaTransporte(agencia).iniciar();
+            } else if (opcion == 4) {
+                new VistaTurismo(agencia).iniciar();
             } else if (opcion == 5) {
-                System.out.println("Módulo pendiente (Fase 3)");
+                new VistaViajes(agencia).iniciar();
             } else if (opcion == 6) {
                 new VistaReportes(agencia).iniciar();
             } else if (opcion == 7) {

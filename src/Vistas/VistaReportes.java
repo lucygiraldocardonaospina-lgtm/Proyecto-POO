@@ -4,6 +4,8 @@ import Modelos.Aerolinea;
 import Modelos.Cliente;
 import Modelos.Hotel;
 import Modelos.Municipio;
+import Modelos.Plan;
+import Modelos.Viaje;
 import Servicios.Agencia;
 
 import java.util.LinkedList;
@@ -27,6 +29,10 @@ public class VistaReportes {
             System.out.println("6. Promedio de trayectos por viaje (clientes con más de un viaje)");
             System.out.println("7. Máximo número de actividades en un plan (viajes con trayecto terrestre)");
             System.out.println("8. Conteo de clientes por aerolínea específica y actividad en municipio específico");
+            System.out.println("9. Costo total de trayectos de un viaje");
+            System.out.println("10. Planes con actividad específica contratados por clientes con más de un viaje");
+            System.out.println("11. Promedio de habitaciones reservadas por hotel en viajes aéreos y terrestres");
+            System.out.println("12. Carros diferentes usados por el cliente con más viajes");
             System.out.println("0. Volver al menú principal");
             opcion = leerOpcion();
 
@@ -55,8 +61,16 @@ public class VistaReportes {
                 reporteMaximoActividades();
             } else if (opcion == 8) {
                 reporteConteoClientes();
+            } else if (opcion == 9) {
+                reporteCostoTrayectosViaje();
+            } else if (opcion == 10) {
+                reportePlanesPorActividad();
+            } else if (opcion == 11) {
+                reportePromedioHabitacionesReservadas();
+            } else if (opcion == 12) {
+                reporteCarrosClienteConMasViajes();
             } else {
-                System.out.println("Seleccione un reporte entre 1 y 8.");
+                System.out.println("Seleccione un reporte entre 1 y 12.");
             }
         } catch (Exception e) {
             System.out.println("No se pudo generar el reporte: " + e.getMessage());
@@ -68,7 +82,7 @@ public class VistaReportes {
         System.out.printf("Promedio de actividades por plan: %.2f%n", promedio);
     }
 
-    private void reporteMinimoCostoAerolinea() {
+    private void reporteMinimoCostoAerolinea() throws Exception {
         LinkedList<Aerolinea> aerolineas = agencia.getAerolineas();
         if (aerolineas == null || aerolineas.isEmpty()) {
             System.out.println("No hay aerolíneas registradas.");
@@ -164,13 +178,60 @@ public class VistaReportes {
         System.out.println("Cantidad de clientes que cumplen los criterios: " + cantidad);
     }
 
+    private void reporteCostoTrayectosViaje() {
+        LinkedList<Viaje> viajes = agencia.getViajes();
+        if (viajes == null || viajes.isEmpty()) {
+            System.out.println("No hay viajes registrados.");
+            return;
+        }
+        System.out.println("Viajes disponibles:");
+        for (Viaje viaje : viajes) {
+            if (viaje != null) {
+                System.out.printf("ID: %d | Nombre: %s%n", viaje.getId(), viaje.getNombre());
+            }
+        }
+        int idViaje = ConsolaUtils.leerEntero("ID del viaje: ");
+        double costo = agencia.costoTrayectosViajeEspecifico(idViaje);
+        System.out.printf("Costo total de trayectos del viaje %d: %.2f%n", idViaje, costo);
+    }
+
+    private void reportePlanesPorActividad() {
+        String nombreActividad = ConsolaUtils.leerTexto("Nombre de la actividad: ");
+        LinkedList<Plan> planes = agencia.planesConActividadYClienteConMasDeUnViaje(nombreActividad);
+        if (planes == null || planes.isEmpty()) {
+            System.out.println("No se encontraron planes que cumplan los criterios.");
+            return;
+        }
+        System.out.println("Planes contratados por clientes con más de un viaje:");
+        for (Plan plan : planes) {
+            if (plan != null) {
+                System.out.printf("ID: %d | Nombre: %s | Descripción: %s%n",
+                        plan.getId(), plan.getNombre(), plan.getDescripcion());
+            }
+        }
+    }
+
+    private void reportePromedioHabitacionesReservadas() {
+        double promedio = agencia.promedioHabitacionesReservadasXHotel();
+        System.out.printf("Promedio de habitaciones reservadas por hotel: %.2f%n", promedio);
+    }
+
+    private void reporteCarrosClienteConMasViajes() {
+        int cantidad = agencia.carrosDiferentesClienteConMasViajes();
+        if (agencia.getClientes() == null || agencia.getClientes().isEmpty()) {
+            System.out.println("No hay clientes registrados; el resultado es 0.");
+            return;
+        }
+        System.out.println("Cantidad de carros diferentes usados por el cliente con más viajes: " + cantidad);
+    }
+
     private int leerOpcion() {
         while (true) {
             int opcion = ConsolaUtils.leerEntero("Opción: ");
-            if (opcion >= 0 && opcion <= 8) {
+            if (opcion >= 0 && opcion <= 12) {
                 return opcion;
             }
-            System.out.println("Seleccione una opción entre 0 y 8.");
+            System.out.println("Seleccione una opción entre 0 y 12.");
         }
     }
 }

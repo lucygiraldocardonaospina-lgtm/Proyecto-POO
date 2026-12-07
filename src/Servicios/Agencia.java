@@ -2,11 +2,13 @@ package Servicios;
 
 import Modelos.*;
 
+import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.NoSuchElementException;
 
 
-public class Agencia {
+public class Agencia implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private LinkedList<Cliente> clientes;
     private LinkedList<Guia> guias;
@@ -504,9 +506,9 @@ public class Agencia {
     }
 
     // Busca el costo mínimo de los servicios de la aerolínea cuyo nombre coincide.
-    public double minimoCostoParaAerolinea(String nombreAerolinea) {
+    public double minimoCostoParaAerolinea(String nombreAerolinea) throws Exception{
         if (nombreAerolinea == null || nombreAerolinea.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre de la aerolínea no puede estar vacío.");
+            throw new Exception ("El nombre de la aerolínea no puede estar vacío.");
         }
 
         String nombreBuscado = nombreAerolinea.trim();
@@ -518,16 +520,16 @@ public class Agencia {
                 }
             }
         }
-        throw new NoSuchElementException("No existe una aerolínea con el nombre indicado.");
+        throw new Exception("No existe una aerolínea con el nombre indicado.");
     }
 
-    // Cuenta los viajes que incluyen la actividad y usan carros de hoteles con menos habitaciones.
+    // Cuenta los viajes que incluyen la actividad y usan carro del hotel con menos habitaciones.
     public int cantidadViajesConActividadYCarroDeHotelConMenosHabitaciones(String nombreActividad) {
         if (nombreActividad == null || nombreActividad.trim().isEmpty()) {
             throw new IllegalArgumentException("El nombre de la actividad no puede estar vacío.");
         }
-        LinkedList<Hotel> hotelesConMenosHabitaciones = buscarHotelesConMenosHabitaciones();
-        if (hotelesConMenosHabitaciones.isEmpty()) {
+        Hotel hotelConMenosHabitaciones = buscarHotelConMenosHabitaciones();
+        if (hotelConMenosHabitaciones == null) {
             return 0;
         }
         int cantidadViajes = 0;
@@ -541,10 +543,8 @@ public class Agencia {
                     && viaje.incluyePlanConActividadEspecifica(nombreActividad)) {
                 viajesContados.add(viaje);
                 boolean usaCarroDeHotel = false;
-                for (Hotel hotel : hotelesConMenosHabitaciones) {
-                    if (!usaCarroDeHotel && viaje.usoCarroDeHotel(hotel)) {
+                if (viaje.usoCarroDeHotel(hotelConMenosHabitaciones)) {
                         usaCarroDeHotel = true;
-                    }
                 }
                 if (usaCarroDeHotel) {
                     cantidadViajes++;
@@ -554,25 +554,22 @@ public class Agencia {
         return cantidadViajes;
     }
 
-    private LinkedList<Hotel> buscarHotelesConMenosHabitaciones() {
+    private Hotel buscarHotelConMenosHabitaciones() {
         LinkedList<Hotel> hotelesConMenosHabitaciones = new LinkedList<>();
         int menorCantidadHabitaciones = Integer.MAX_VALUE;
-
+        Hotel respuesta = null;
         if (hoteles != null) {
             for (Hotel hotel : hoteles) {
                 if (hotel != null) {
                     int cantidadHabitaciones = hotel.numeroHabitaciones();
                     if (cantidadHabitaciones < menorCantidadHabitaciones) {
-                        hotelesConMenosHabitaciones.clear();
-                        hotelesConMenosHabitaciones.add(hotel);
+                        respuesta = hotel;
                         menorCantidadHabitaciones = cantidadHabitaciones;
-                    } else if (cantidadHabitaciones == menorCantidadHabitaciones) {
-                        hotelesConMenosHabitaciones.add(hotel);
                     }
                 }
             }
         }
-        return hotelesConMenosHabitaciones;
+        return respuesta;
     }
 
     // Costo de todos los trayectos aereos X cliente especifico
