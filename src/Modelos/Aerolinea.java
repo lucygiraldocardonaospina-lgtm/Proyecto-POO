@@ -73,24 +73,26 @@ public class Aerolinea implements ProveedorTransporte, Serializable {
 
     public double minimoCostoXTrayecto () {
         double minimo = Double.MAX_VALUE;
-        boolean encontroServicio = false;
+        boolean encontroTrayectoAereo = false;
         if (misAeronaves != null) {
             for (Aeronave aeronave : misAeronaves) {
-                if (aeronave == null || aeronave.getServiciosTransporte() == null) {
-                    continue;
-                }
-                for (ServicioTransporte servicioTransporte : aeronave.getServiciosTransporte()) {
-                    if (servicioTransporte != null) {
-                        encontroServicio = true;
-                        if (servicioTransporte.getCosto() < minimo) {
-                            minimo = servicioTransporte.getCosto();
+                if (aeronave != null && aeronave.getServiciosTransporte() != null) {
+                    for (ServicioTransporte servicioTransporte : aeronave.getServiciosTransporte()) {
+                        if (servicioTransporte != null && servicioTransporte.getMiTrayecto() != null
+                                && servicioTransporte.getMiVehiculo() == aeronave
+                                && aeronave.getMiAerolinea() == this
+                                && Double.isFinite(servicioTransporte.getCosto())) {
+                            encontroTrayectoAereo = true;
+                            if (servicioTransporte.getCosto() < minimo) {
+                                minimo = servicioTransporte.getCosto();
+                            }
                         }
                     }
                 }
             }
         }
-        if (!encontroServicio) {
-            throw new IllegalArgumentException("La aerolínea no tiene servicios de transporte registrados.");
+        if (!encontroTrayectoAereo) {
+            throw new IllegalStateException("La aerolínea no tiene trayectos aéreos con costos válidos.");
         }
         return minimo;
     }

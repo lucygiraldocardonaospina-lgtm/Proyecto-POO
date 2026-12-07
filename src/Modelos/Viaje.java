@@ -133,18 +133,20 @@ public class Viaje implements Serializable {
         boolean tieneAereo = false;
         boolean tieneTerrestre = false;
 
-        for (ItinerarioTransporte I : misItinerariosTransporte){
-            if (I.esAereo()){
-                tieneAereo = true;
-            } else if (I.esTerrestre()){
-                tieneTerrestre = true;
+        if (misItinerariosTransporte == null) {
+            return false;
+        }
+        for (ItinerarioTransporte itinerario : misItinerariosTransporte) {
+            if (itinerario != null) {
+                if (itinerario.esAereo()) {
+                    tieneAereo = true;
+                } else if (itinerario.esTerrestre()) {
+                    tieneTerrestre = true;
+                }
             }
         }
 
-        if (tieneAereo && tieneTerrestre){
-            return true;
-        }
-        return false;
+        return tieneAereo && tieneTerrestre;
     }
 
 
@@ -175,10 +177,8 @@ public class Viaje implements Serializable {
             return false;
         }
         for (ItinerarioTransporte itinerarioTransporte : misItinerariosTransporte) {
-            if (itinerarioTransporte == null || itinerarioTransporte.getMiServicioTransporte() == null) {
-                continue;
-            }
-            if (itinerarioTransporte.getMiServicioTransporte().getMiVehiculo() instanceof Carro) {
+            if (itinerarioTransporte != null && itinerarioTransporte.getMiServicioTransporte() != null
+                    && itinerarioTransporte.getMiServicioTransporte().getMiVehiculo() instanceof Carro) {
                 Carro carro = (Carro) itinerarioTransporte.getMiServicioTransporte().getMiVehiculo();
                 if (carro.getMiHotel() == hotel) {
                     return true;
@@ -190,21 +190,34 @@ public class Viaje implements Serializable {
 
     public double costoTrayectoTipoVuelo () {
         double respuesta = 0;
-        for (ItinerarioTransporte I : misItinerariosTransporte){
-            if (I.esAereo()){
-                respuesta += I.getMiServicioTransporte().getCosto();
+        if (misItinerariosTransporte == null) {
+            return respuesta;
+        }
+        LinkedList<ItinerarioTransporte> itinerariosContados = new LinkedList<>();
+        for (ItinerarioTransporte itinerario : misItinerariosTransporte) {
+            if (itinerario != null && !itinerariosContados.contains(itinerario) && itinerario.esAereo()
+                    && itinerario.getMiServicioTransporte() != null) {
+                itinerariosContados.add(itinerario);
+                respuesta += itinerario.getMiServicioTransporte().getCosto();
             }
         }
         return respuesta;
     }
 
     public boolean tienePlanConAlmenos3Actividades () {
-        int cantidad = 0;
-        for (PlanViaje Pl : misPlanes){
-            if (Pl.getMiPlan() != null){
-                cantidad = 0;
-                for (ActividadPlan AP : Pl.getMiPlan().getMisActividadesPlan()){
-                    cantidad++;
+        if (misPlanes == null) {
+            return false;
+        }
+        for (PlanViaje planViaje : misPlanes) {
+            if (planViaje != null && planViaje.getMiPlan() != null
+                    && planViaje.getMiPlan().getMisActividadesPlan() != null) {
+                int cantidad = 0;
+                LinkedList<ActividadPlan> actividadesContadas = new LinkedList<>();
+                for (ActividadPlan actividad : planViaje.getMiPlan().getMisActividadesPlan()) {
+                    if (actividad != null && !actividadesContadas.contains(actividad)) {
+                        actividadesContadas.add(actividad);
+                        cantidad++;
+                    }
                 }
                 if (cantidad >= 3){
                     return true;
@@ -216,8 +229,14 @@ public class Viaje implements Serializable {
 
     public int numeroTrayectos() {
         int cantidad = 0;
-        for (ItinerarioTransporte I : misItinerariosTransporte){
-            if (I.getMiTrayecto() != null){
+        if (misItinerariosTransporte == null) {
+            return cantidad;
+        }
+        LinkedList<ItinerarioTransporte> itinerariosContados = new LinkedList<>();
+        for (ItinerarioTransporte itinerario : misItinerariosTransporte) {
+            if (itinerario != null && !itinerariosContados.contains(itinerario)
+                    && itinerario.getMiTrayecto() != null) {
+                itinerariosContados.add(itinerario);
                 cantidad++;
             }
         }
@@ -225,16 +244,15 @@ public class Viaje implements Serializable {
     }
 
     public int promedioTrayectosXViaje () {
-        int suma = 0;
-        int cantidad = 0;
-            suma += numeroTrayectos();
-            cantidad++;
-        return suma / cantidad;
+        return numeroTrayectos();
     }
 
     public boolean tieneTrayectoTerrestre () {
-        for (ItinerarioTransporte I : misItinerariosTransporte){
-            if (I.esTerrestre()){
+        if (misItinerariosTransporte == null) {
+            return false;
+        }
+        for (ItinerarioTransporte itinerario : misItinerariosTransporte) {
+            if (itinerario != null && itinerario.esTerrestre()){
                 return true;
             }
         }

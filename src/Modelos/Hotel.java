@@ -120,15 +120,22 @@ public class Hotel implements ProveedorTransporte, Serializable {
         if (misHabitaciones == null) {
             return cantidad;
         }
-        for (Habitacion H : misHabitaciones){
-            cantidad++;
+        LinkedList<Habitacion> habitacionesContadas = new LinkedList<>();
+        for (Habitacion habitacion : misHabitaciones) {
+            if (habitacion != null && !habitacionesContadas.contains(habitacion)) {
+                habitacionesContadas.add(habitacion);
+                cantidad++;
+            }
         }
         return cantidad;
     }
 
     public boolean tieneHabitacionesReservadas (LocalDate fechaViaje) {
-        for (Habitacion H : misHabitaciones){
-            if (H.laHabitacionEstaReservada(fechaViaje)){
+        if (fechaViaje == null || misHabitaciones == null) {
+            return false;
+        }
+        for (Habitacion habitacion : misHabitaciones) {
+            if (habitacion != null && habitacion.laHabitacionEstaReservada(fechaViaje)) {
                 return true;
             }
         }
@@ -136,14 +143,17 @@ public class Hotel implements ProveedorTransporte, Serializable {
     }
 
     public boolean tieneHabitacionReservadaEnViajeCon3Actividades() {
-        for (Carro C : misCarros){
-            if (C != null){
-                Vehiculo carro = (Vehiculo) C;
-                for (ServicioTransporte St : carro.getServiciosTransporte()){
-                    for (ItinerarioTransporte I : St.getMisItinerariosTransporte()){
-                        if (I.getMiViaje().tienePlanConAlmenos3Actividades() && tieneHabitacionesReservadas(I.getMiViaje().getFechaInicio())){
-                            return true;
-                        }
+        if (misHabitaciones == null) {
+            return false;
+        }
+        for (Habitacion habitacion : misHabitaciones) {
+            if (habitacion != null && habitacion.getMisReservasHabitacion() != null) {
+                for (ReservaHabitacion reserva : habitacion.getMisReservasHabitacion()) {
+                    if (reserva != null && reserva.getMiItinerarioTransporte() != null
+                            && reserva.getMiItinerarioTransporte().getMiViaje() != null
+                            && reserva.getMiItinerarioTransporte().getMiViaje()
+                            .tienePlanConAlmenos3Actividades()) {
+                        return true;
                     }
                 }
             }

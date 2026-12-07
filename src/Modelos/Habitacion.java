@@ -97,22 +97,21 @@ public class Habitacion implements Serializable {
     }
 
     public boolean laHabitacionEstaReservada(LocalDate fechaViaje) {
-        if (fechaViaje == null) {
+        if (fechaViaje == null || misReservasHabitacion == null) {
             return false; // Validación limpia sin depender de try-catch
         }
 
         for (ReservaHabitacion rh : misReservasHabitacion) {
-            LocalDate entrada = rh.getFechaEntrada();
-            LocalDate salida = rh.getFechaSalida();
+            if (rh != null && rh.getFechaEntrada() != null) {
+                LocalDate entrada = rh.getFechaEntrada();
+                LocalDate salida = rh.getFechaSalida();
 
-            // 1. La fecha de viaje debe ser igual o posterior a la entrada
-            boolean despuesOIgualEntrada = !fechaViaje.isBefore(entrada);
+                boolean despuesOIgualEntrada = !fechaViaje.isBefore(entrada);
+                boolean antesOIgualSalida = (salida == null) || !fechaViaje.isAfter(salida);
 
-            // 2. La salida debe ser indefinida (null) O la fecha de viaje debe ser igual o anterior a la salida
-            boolean antesOIgualSalida = (salida == null) || !fechaViaje.isAfter(salida);
-
-            if (despuesOIgualEntrada && antesOIgualSalida) {
-                return true;
+                if (despuesOIgualEntrada && antesOIgualSalida) {
+                    return true;
+                }
             }
         }
         return false;

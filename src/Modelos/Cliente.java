@@ -53,35 +53,50 @@ public class Cliente extends Usuario {
 
     public double costoTrayectosAereoXCliente () {
         double respuesta = 0;
-        for (RegistroViaje R : misViajes){
-            if (R.getMiViaje() != null){
-                respuesta += R.getMiViaje().costoTrayectoTipoVuelo();
+        if (misViajes == null) {
+            return respuesta;
+        }
+        LinkedList<Viaje> viajesContados = new LinkedList<>();
+        for (RegistroViaje registro : misViajes) {
+            if (registro != null && registro.getMiViaje() != null
+                    && !viajesContados.contains(registro.getMiViaje())) {
+                viajesContados.add(registro.getMiViaje());
+                respuesta += registro.getMiViaje().costoTrayectoTipoVuelo();
             }
         }
         return respuesta;
     }
 
     public boolean clienteTieneMasDeUnViaje () {
-        int cantidad = 0;
-        for(RegistroViaje R : misViajes){
-            cantidad++;
+        if (misViajes == null) {
+            return false;
         }
-        if (cantidad > 1){
-            return true;
+        LinkedList<Viaje> viajesUnicos = new LinkedList<>();
+        for (RegistroViaje registro : misViajes) {
+            if (registro != null && registro.getMiViaje() != null
+                    && !viajesUnicos.contains(registro.getMiViaje())) {
+                viajesUnicos.add(registro.getMiViaje());
+            }
         }
-        return false;
+        return viajesUnicos.size() > 1;
     }
 
     public boolean usoAerolinea(String nombreAerolinea) {
-        for (RegistroViaje RV : misViajes){
-            if (RV.getMiViaje() != null){
-                for (ItinerarioTransporte I : RV.getMiViaje().getMisItinerariosTransporte()){
-                    if (I.getMiServicioTransporte().getMiVehiculo() != null){
-                        if (I.getMiServicioTransporte().getMiVehiculo() instanceof Aeronave){
-                            Aeronave avion = (Aeronave) I.getMiServicioTransporte().getMiVehiculo();
-                            if (avion.getMiAerolinea().getNombre().equals(nombreAerolinea)){
-                                return true;
-                            }
+        if (nombreAerolinea == null || nombreAerolinea.trim().isEmpty() || misViajes == null) {
+            return false;
+        }
+        String aerolineaBuscada = nombreAerolinea.trim();
+        for (RegistroViaje registro : misViajes) {
+            if (registro != null && registro.getMiViaje() != null
+                    && registro.getMiViaje().getMisItinerariosTransporte() != null) {
+                for (ItinerarioTransporte itinerario : registro.getMiViaje().getMisItinerariosTransporte()) {
+                    if (itinerario != null && itinerario.esAereo()
+                            && itinerario.getMiServicioTransporte() != null
+                            && itinerario.getMiServicioTransporte().getMiVehiculo() instanceof Aeronave) {
+                        Aeronave aeronave = (Aeronave) itinerario.getMiServicioTransporte().getMiVehiculo();
+                        if (aeronave.getMiAerolinea() != null && aeronave.getMiAerolinea().getNombre() != null
+                                && aeronave.getMiAerolinea().getNombre().trim().equalsIgnoreCase(aerolineaBuscada)) {
+                            return true;
                         }
                     }
                 }
@@ -91,12 +106,22 @@ public class Cliente extends Usuario {
     }
 
     public boolean hizoActividadEnMunicipioEspecifico (String nombreMunicipio){
-        for (RegistroViaje RV : misViajes){
-            if (RV.getMiViaje() != null){
-                for (PlanViaje PV: RV.getMiViaje().getMisPlanes()){
-                    if (PV.getMiPlan() != null){
-                        for (ActividadPlan AP : PV.getMiPlan().getMisActividadesPlan()){
-                            if (AP.getMiActividad().getMiMunicipio().getNombre().equals(nombreMunicipio)){
+        if (nombreMunicipio == null || nombreMunicipio.trim().isEmpty() || misViajes == null) {
+            return false;
+        }
+        String municipioBuscado = nombreMunicipio.trim();
+        for (RegistroViaje registro : misViajes) {
+            if (registro != null && registro.getMiViaje() != null
+                    && registro.getMiViaje().getMisPlanes() != null) {
+                for (PlanViaje planViaje : registro.getMiViaje().getMisPlanes()) {
+                    if (planViaje != null && planViaje.getMiPlan() != null
+                            && planViaje.getMiPlan().getMisActividadesPlan() != null) {
+                        for (ActividadPlan actividadPlan : planViaje.getMiPlan().getMisActividadesPlan()) {
+                            if (actividadPlan != null && actividadPlan.getMiActividad() != null
+                                    && actividadPlan.getMiActividad().getMiMunicipio() != null
+                                    && actividadPlan.getMiActividad().getMiMunicipio().getNombre() != null
+                                    && actividadPlan.getMiActividad().getMiMunicipio().getNombre()
+                                    .trim().equalsIgnoreCase(municipioBuscado)) {
                                 return true;
                             }
                         }

@@ -87,18 +87,13 @@ public class ItinerarioTransporte implements Serializable {
     }
 
     public boolean esTerrestre (){
-        if ((miServicioTransporte != null) && (miServicioTransporte.getMiVehiculo() instanceof Carro)) {
-            return true;
-        }
-        return false;
+        return miTrayecto != null && miServicioTransporte != null
+                && miServicioTransporte.getMiVehiculo() instanceof Carro;
     }
 
     public boolean esAereo () {
-        if ((miServicioTransporte != null) && (miServicioTransporte.getMiVehiculo() instanceof Aeronave)){
-            return true;
-        }
-
-        return false;
+        return miTrayecto != null && miServicioTransporte != null
+                && miServicioTransporte.getMiVehiculo() instanceof Aeronave;
     }
 
 

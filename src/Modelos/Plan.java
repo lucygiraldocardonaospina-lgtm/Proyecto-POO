@@ -98,17 +98,28 @@ public class Plan implements Serializable {
 
     // cantidad actividades por plan para viajes viajes que tienen almenos un trayecto terrestre
     public int cantidadActividadesPlanConViajeTrayectoTerrestre () {
-        int respuesta = 0;
-        int cantidad = 0;
-        for (PlanViaje PV : misPlanesViaje){
-            if (PV.getMiViaje() != null && PV.getMiViaje().tieneTrayectoTerrestre()){
-                for (ActividadPlan AP : misActividadesPlan){
-                    cantidad++;
-                }
+        if (misPlanesViaje == null || misActividadesPlan == null) {
+            return 0;
+        }
+        boolean tieneViajeTerrestre = false;
+        for (PlanViaje planViaje : misPlanesViaje) {
+            if (!tieneViajeTerrestre && planViaje != null && planViaje.getMiViaje() != null
+                    && planViaje.getMiViaje().tieneTrayectoTerrestre()) {
+                tieneViajeTerrestre = true;
             }
         }
-        respuesta = cantidad;
-        return respuesta;
+        if (!tieneViajeTerrestre) {
+            return 0;
+        }
+        int cantidad = 0;
+        LinkedList<ActividadPlan> actividadesContadas = new LinkedList<>();
+        for (ActividadPlan actividad : misActividadesPlan) {
+            if (actividad != null && !actividadesContadas.contains(actividad)) {
+                actividadesContadas.add(actividad);
+                cantidad++;
+            }
+        }
+        return cantidad;
     }
 
 }
